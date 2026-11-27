@@ -1,0 +1,209 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #060d1e;
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Compositor-only Time Warp Transition */
+@keyframes warpRing {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25);
+  }
+}
+
+/* Ambient Kamera Zoom-Pan pada Latar Belakang Era & Portal */
+@keyframes ambientZoomPan {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  33% {
+    transform: scale(1.08) translate3d(-1.4%, -0.8%, 0);
+  }
+  66% {
+    transform: scale(1.06) translate3d(1.2%, 0.7%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+}
+
+/* Cincin Energi Portal Mesin Waktu Berputar & Berdenyut */
+@keyframes portalSpinCw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes portalSpinCcw {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes portalPulse {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.04);
+  }
+}
+
+/* Animasi Idle Breathing Avatar Pemandu */
+@keyframes idleBreathing {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(-4px) scaleY(1.018);
+  }
+}
+
+/* Efek Berkedip Mata / Visor Hologram Avatar saat Berbicara */
+@keyframes avatarBlink {
+  0%, 82%, 100% {
+    opacity: 0;
+    transform: scaleY(0.1);
+  }
+  87%, 91% {
+    opacity: 0.85;
+    transform: scaleY(1);
+  }
+}
+
+/* Gelombang Suara saat Avatar Berbicara */
+@keyframes voiceWave {
+  0%, 100% {
+    transform: scaleY(0.35);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes hotspotFloat {
+  0%, 100% {
+    transform: translate(-50%, -50%) translateY(0px);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-4px);
+  }
+}
+
+.animate-warp-ring {
+  animation: warpRing 750ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-ambient-pan {
+  animation: ambientZoomPan 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-portal-cw {
+  animation: portalSpinCw 18s linear infinite;
+  will-change: transform;
+}
+
+.animate-portal-ccw {
+  animation: portalSpinCcw 12s linear infinite;
+  will-change: transform;
+}
+
+.animate-portal-pulse {
+  animation: portalPulse 3.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-idle-breathing {
+  animation: idleBreathing 3.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-avatar-blink {
+  animation: avatarBlink 2.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-voice-wave {
+  animation: voiceWave 0.65s ease-in-out infinite;
+}
+
+.hotspot-pin {
+  animation: hotspotFloat 3.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-warp-ring,
+  .animate-ambient-pan,
+  .animate-portal-cw,
+  .animate-portal-ccw,
+  .animate-portal-pulse,
+  .animate-idle-breathing,
+  .animate-avatar-blink,
+  .animate-voice-wave,
+  .hotspot-pin {
+    animation: none !important;
+  }
+}
+
+/* Clean Certificate Print Layout */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-certificate {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border: 2px solid #0284c7 !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .print-certificate * {
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+}

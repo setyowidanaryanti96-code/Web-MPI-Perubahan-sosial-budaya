@@ -1,0 +1,6 @@
+{
+  "name": "Time Travel: Petualangan Perubahan Sosial Budaya",
+  "description": "Multimedia Pembelajaran Interaktif (MPI) IPS Kelas 9 SMP bertema penjelajahan waktu perubahan sosial budaya dari era 1980-an, 2026, hingga 2045.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
